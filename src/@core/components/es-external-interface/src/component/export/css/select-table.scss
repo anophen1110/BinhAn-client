@@ -1,0 +1,279 @@
+@use "./base_variable.scss" as *;
+
+.react-select-table {
+  .select-table-control {
+    opacity: 1;
+    border: 1px solid hsl(0, 0%, 80%);
+    border-radius: 0.357rem;
+    width: 100%;
+    height: 28px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 2px 8px;
+
+    .select-table-indicator svg {
+      fill: #c4c4c4 !important;
+    }
+
+    &.r-select-is-open {
+      .select-table-indicator svg {
+        fill: #000000af !important;
+      }
+    }
+
+    &.r-select-is-invalid {
+      border: 1px solid red !important;
+    }
+
+    &.r-select-is-focus {
+      border: 1px solid #1989fa !important;
+    }
+
+    &.r-select-is-disabled {
+      background-color: #efefef !important;
+    }
+
+    .select-table-container {
+      position: relative;
+      flex: 1;
+
+      .input-container {
+        background-color: transparent;
+        white-space: nowrap;
+        top: 0px;
+        left: 0px;
+        display: inline;
+
+        .select-input {
+          background-color: transparent;
+          text-align: center;
+          width: 100%;
+          box-sizing: border-box;
+          margin-left: -3px;
+          border: none;
+          /* Loại bỏ border */
+          outline: none;
+          /* Loại bỏ outline khi input được chọn */
+        }
+
+        .select-input:focus {
+          border-width: 0px !important;
+        }
+      }
+
+      .select-placeholder {
+        position: absolute;
+        color: #283046;
+        margin-top: 1px;
+        background-color: transparent;
+      }
+
+      .select-value {
+        position: absolute;
+        background-color: transparent;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .formula-dropdown {
+    min-width: min-content !important;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 15px;
+  }
+
+  input::placeholder {
+    color: #000000 !important;
+    opacity: 1;
+    /* Firefox */
+  }
+}
+
+.r-select-grid.r-select-tree-grid {
+  .r-select-gridtable {
+    .r-select-row:hover {
+      background-color: rgb(235, 70, 25, 10%) !important;
+      color: #eb4619;
+    }
+  }
+}
+
+.r-select-grid {
+  font-size: 12px;
+  font-family: Montserrat, Helvetica, Arial, serif;
+  font-weight: 500 !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+
+  table {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0px;
+  }
+
+  .r-select-gridtable {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    overflow-y: auto;
+    position: relative;
+    background-color: #ffffff;
+    color: #000000de !important;
+    font-weight: 400 !important;
+    font-size: 13px !important;
+
+    /* Toàn bộ thanh cuộn */
+    &::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #FCFCFC;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #8B8B8B;
+      border-radius: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #636363;
+    }
+
+    .r-select-gridheader {
+      .r-select-row {
+        .r-select-headercell {
+          color: #000000af !important;
+          position: sticky;
+          padding: 0px;
+          height: 35px;
+          z-index: 1;
+          border-width: 0px;
+          line-height: 16px;
+
+          .r-select-headercell-div {
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #fafafa;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 5px 10px;
+            height: 100%;
+          }
+
+          .r-select-headercell-text {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .r-select-gridcontent {
+      .r-select-row {
+        background-color: #ffffff;
+        cursor: pointer;
+
+        .cell-fixed {
+          position: sticky;
+          z-index: 1;
+        }
+
+        &.fisrt-row {
+          .r-select-rowcell {
+            border-top-width: 0px !important;
+          }
+        }
+
+        &.last-row {
+          .r-select-rowcell {
+            border-bottom: 1px solid #e0e0e0;
+          }
+        }
+
+        .r-select-rowcell {
+          border-top: 1px solid #e0e0e0;
+          height: 30px !important;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          padding: 7px 9px;
+          vertical-align: middle !important;
+
+          &.r-select-move {
+            background-color: rgb(235, 70, 25, 10%) !important;
+            color: #eb4619 !important;
+          }
+
+          &.r-select-active {
+            background-color: #eb4619 !important;
+            color: #ffffff !important;
+          }
+
+          .r-tooltip &.r-hidden {
+            display: none;
+
+            ::after {
+              display: none;
+            }
+          }
+
+          .r-icon-expand {
+            transition: transform 0.3s ease !important;
+          }
+
+          .r-icon-expand.is-open {
+            transform: rotate(90deg) !important;
+            -moz-transform: rotate(90deg);
+            -webkit-transform: rotate(90deg);
+            -o-transform: rotate(90deg);
+          }
+        }
+      }
+    }
+
+    &.no-header {
+      .r-select-rowcell {
+        border: none !important;
+      }
+    }
+  }
+
+  .r-no-data {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    padding: 7px 9px;
+    color: #8f8f8f;
+  }
+
+  .r-select-footer {
+    height: 30px;
+    background-color: #fafafa;
+
+    button {
+      font-weight: 400 !important;
+      font-size: 13px;
+    }
+
+    .r-btn {
+      border-width: 0px !important;
+    }
+  }
+}
+
+.r-pagesize .react-select-table .select-table-control {
+  border-radius: 0px;
+  border: 0px;
+  border-bottom: 1px solid #e0e0e0 !important;
+
+  &.r-select-is-focus {
+    border: 0px !important;
+    border-bottom: 1px solid #1989fa !important;
+  }
+}

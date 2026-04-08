@@ -1,0 +1,88 @@
+stages:
+  - build
+  - deploy
+
+####################################################################
+#### RULES
+####################################################################
+
+.rules_build:
+  rules:
+    - if: '$CI_COMMIT_TITLE =~ /build/'
+      when: on_success
+    - when: manual
+
+.rules_deploy:
+  rules:
+    - if: '$CI_COMMIT_TITLE =~ /deploy/'
+      when: on_success
+    - when: manual
+
+####################################################################
+#### Build
+#####################################################################
+build:
+  extends: .rules_build
+  stage: build
+  script:
+    - echo "$PASSWORD_REGISTRY" | docker login "$URL_REGISTRY" -u "$USER_REGISTRY" --password-stdin
+    - docker build -t becoxy/core:es-po-client-tci .
+    - echo "$PASSWORD_REGISTRY" | docker login "$URL_REGISTRY" -u "$USER_REGISTRY" --password-stdin
+    - docker push becoxy/core:es-po-client-tci
+  tags:
+    - reactjs
+
+
+
+###################################################################
+### Build
+####################################################################
+build_cloud:
+  extends: .rules_build
+  stage: build
+  script:
+    - echo "$PASSWORD_REGISTRY" | docker login "$URL_REGISTRY" -u "$USER_REGISTRY" --password-stdin
+    - docker build -t becoxy/core:cloud-po-client-tci -f Dockerfile.cloud .
+    - echo "$PASSWORD_REGISTRY" | docker login "$URL_REGISTRY" -u "$USER_REGISTRY" --password-stdin
+    - docker push becoxy/core:cloud-po-client-tci
+  tags:
+    - reactjs
+
+
+#####################################################################
+#### Deploy
+#####################################################################
+deploy:
+  extends: .rules_deploy
+  stage: deploy
+  before_script:
+    - "command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )"
+    - eval $(ssh-agent -s)
+    - echo "$SSH_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+  script:
+    - echo "$SSH_KEY" > id.rsa
+    - chmod 700 id.rsa
+    - ssh -o StrictHostKeyChecking=no -i id.rsa $SSH_USER@$SSH_IP -p $SSH_PORT "cd /home/es-po-client-tci && chmod +x deploy.sh && ./deploy.sh"
+  tags:
+    - reactjs
+
+#####################################################################
+#### Deploy
+#####################################################################
+# deploy_cloud:
+#   extends: .rules_deploy
+#   stage: deploy
+#   before_script:
+#     - "command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )"
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_KEY" | tr -d '\r' | ssh-add -
+#     - mkdir -p ~/.ssh
+#     - chmod 700 ~/.ssh
+#   script:
+#     - echo "$SSH_KEY" > id.rsa
+#     - chmod 700 id.rsa
+#     - ssh -o StrictHostKeyChecking=no -i id.rsa $SSH_USER@$SSH_IP_20 -p $SSH_PORT_20 "cd /home/app/po-client-asg && chmod +x deploy.sh && ./deploy.sh"
+#   tags:
+#     - reactjs

@@ -1,0 +1,263 @@
+import { IGridColumns } from '@src/domain/interfaces/IGridColumns'
+import { headerTemplate} from "@utils/Common"
+import { Badge } from "reactstrap"
+import { dateTemplate, dateTimeTemplate, numberOverseaMoneyTemplate, numberQuantityTemplate } from "@src/utility/tableTemplate"
+
+
+const filterOptions = { operator: 'contains', mode: 'Immediate' }
+export const headerColumns: IGridColumns[] = [
+  {
+    isPrimaryKey: true,
+    field: 'purchaseOrderDate',
+    headerText: "PurchaseDate",
+    visible: true,
+    width: 160,
+    maxWidth: 160,
+    minWidth: 160,
+    typeExport: 'datetime',
+    type: 'string',
+    typeFilter: 'DateRange',
+    hideOperator: true,
+    headerTemplate,
+    template: dateTimeTemplate
+  },
+  {
+    isPrimaryKey: true,
+    field: 'purchaseOrderCode',
+    headerText: "Purchase order",
+    visible: true,
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    clipMode: 'EllipsisWithTooltip',
+    type: 'string',
+    template: (props: any) => <u className='text-primary cursor-pointer' onClick={() => window.open('/purchase-order', props.purchaseOrderId)}>
+      {props.purchaseOrderCode}
+    </u>,
+    filter: filterOptions
+  },
+  {
+    isPrimaryKey: true,
+    field: 'currencyCode',
+    headerText: "MoneyType",
+    visible: true,
+    width: 130,
+    maxWidth: 130,
+    minWidth: 130,
+    headerTemplate,
+    clipMode: 'EllipsisWithTooltip',
+    type: 'string',
+    filter: filterOptions
+  },
+  {
+    isPrimaryKey: true,
+    field: 'exchangeRate',
+    headerText: "ExchangeRate",
+    textAlign: 'Right',
+    visible: true,
+    width: 120,
+    maxWidth: 120,
+    minWidth: 120,
+    headerTemplate,
+    clipMode: 'EllipsisWithTooltip',
+    type: 'string',
+    filter: filterOptions,
+    template: numberQuantityTemplate
+  },
+  {
+    isPrimaryKey: true,
+    field: 'purchaseEmployeeName',
+    headerText: "EmployeePurchase",
+    clipMode: 'EllipsisWithTooltip',
+    visible: true,
+    width: 250,
+    maxWidth: 250,
+    minWidth: 250,
+    headerTemplate,
+    type: 'string',
+    filter: filterOptions
+  },
+  {
+    isPrimaryKey: true,
+    field: 'vendorCode',
+    headerText: "vendorCode",
+    clipMode: 'EllipsisWithTooltip',
+    visible: true,
+    width: 130,
+    maxWidth: 130,
+    minWidth: 130,
+    headerTemplate,
+    type: 'string',
+    filter: filterOptions
+  },
+  {
+    isPrimaryKey: true,
+    field: 'vendorName',
+    headerText: "Vendor",
+    clipMode: 'EllipsisWithTooltip',
+    visible: true,
+    width: 400,
+    maxWidth: 400,
+    minWidth: 400,
+    headerTemplate,
+    type: 'string',
+    filter: filterOptions
+  },
+  {
+    isPrimaryKey: true,
+    field: 'contractCode',
+    headerText: "contractNumber",
+    visible: true,
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    template: (props: any) => <u className='text-primary cursor-pointer' onClick={() => window.open('/purchase-contract', props.contractId)}>
+      {props.contractCode}
+    </u>,
+    clipMode: 'EllipsisWithTooltip',
+    type: 'string',
+    filter: filterOptions
+  },
+
+  {
+    isPrimaryKey: true,
+    field: 'purchaseAmount',
+    headerText: "PurchaseValueOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'discountAmount',
+    headerText: "DiscountValueOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'returnAmount',
+    headerText: "AmountReturnOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'totalAmount',
+    headerText: "TotalAmountPurchaseOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'requestAmount',
+    headerText: "RequestValueOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'paidAmount',
+    headerText: "PaidValueOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'refundAmount',
+    headerText: "RefundValueOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'remainingAmount',
+    headerText: "RemainingValueOriginal",
+    visible: true,
+    textAlign: 'Right',
+    width: 150,
+    maxWidth: 150,
+    minWidth: 150,
+    headerTemplate,
+    template: numberOverseaMoneyTemplate,
+    typeFilter: 'Number',
+    type: 'number'
+  },
+  {
+    isPrimaryKey: true,
+    field: 'paymentDate',
+    headerText: "paymentDate",
+    visible: true,
+    width: 160,
+    maxWidth: 160,
+    minWidth: 160,
+    type: 'string',
+    typeFilter: 'DateRange',
+    typeExport: 'date',
+    hideOperator: true,
+    headerTemplate,
+    template: dateTemplate
+  },
+  {
+    field: 'paymentStatus',
+    headerText: "paymentStatus",
+    clipMode: 'EllipsisWithTooltip',
+    visible: true,
+    width: 170,
+    maxWidth: 170,
+    minWidth: 170,
+    headerTemplate,
+    typeExport: 'option',
+    allowFiltering: true,
+    typeFilter: "Checkbox",
+    hideOperator: true
+  }
+]

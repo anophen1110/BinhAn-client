@@ -1,0 +1,93 @@
+@import "src/@core/scss/base/bootstrap-extended/include";
+// Bootstrap includes
+@import "src/@core/scss/base/components/include";
+// Components includes
+@import "src/@core/scss/base/core/mixins/main-menu-mixin";
+@import "../../variables/variables";
+
+// Number input
+.e-numeric .e-input-group-icon.e-spin-up:before {
+  content: "\e823";
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.e-numeric .e-input-group-icon.e-spin-down:before {
+  content: "\e934";
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.form-input-content {
+  .e-input-group.e-control-wrapper {
+    margin: 0;
+    font-size: 14px !important;
+    color: $input-color !important;
+    opacity: 0.9;
+    border-color: $border-color !important;
+    border-width: 1px;
+    border-radius: 4px;
+    padding: 0 8px;
+
+    &.e-input-focus {
+      border-width: 1px !important;
+      border-radius: 4px;
+      padding: 0 8px;
+      border-color: $input-border-color-focus !important;
+      .e-control.e-numerictextbox.e-input{
+        &::placeholder{
+          padding-left: 4px;
+        }
+      }
+    }
+
+    &.e-disabled{
+      background-color: #eeeeee !important;
+      cursor: default;
+      input,
+      span,
+      ::after,
+      ::before {
+        cursor: default;
+      }
+    }
+
+    .e-control.e-numerictextbox.e-lib.e-input{
+      text-align: right;
+    }
+
+
+
+    &.e-input-group:not(.e-float-icon-left):not(.e-float-input)::before {
+      height: 0 !important;
+      background: none !important;
+    }
+
+    &.e-input-group:not(.e-float-icon-left):not(.e-float-input)::after {
+      height: 0 !important;
+      background: none !important;
+    }
+
+      &.e-input-group .e-clear-icon, &.e-input-group.e-control-wrapper .e-clear-icon{
+        padding-bottom: 0;
+        padding-top: 0;
+      }
+
+    .e-control.e-dropdowntree.e-lib.e-input {
+      padding: 0;
+    }
+  }
+}
+
+.react-datepicker {
+
+}
+
+
+.dark-layout{
+  .form-input-content {
+    .e-input-group.e-control-wrapper {
+      &.e-input-focus {
+        border-color: $input-border-color-focus !important;
+      }
+    }
+  }
+}

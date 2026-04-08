@@ -1,0 +1,80 @@
+@import "src/@core/scss/base/bootstrap-extended/include"; // Bootstrap includes
+@import "src/@core/scss/base/components/include"; // Components includes
+
+// Import first main menu mixin
+@import "src/@core/scss/base/core/mixins/main-menu-mixin";
+
+// Import variable customize
+@import "./../../variables/variables";
+
+.select-main, .main-select {
+  .be-select__option{
+    &:hover {
+      background-color: rgba($color: $primary, $alpha: 0.12);
+      color: $primary;
+    }
+    &.be-select__option--is-focused {
+      background-color: rgba($color: $primary, $alpha: 0.12);
+      color: $primary;
+    }
+    &.be-select__option-is-active {
+      background-color: $primary;
+      color: $white;
+      &:hover {
+        background-color: $primary;
+        color: $white;
+      }
+    }
+  }
+
+  .select-row-item{
+    //&:hover {
+    //  .be-table-cell {
+    //    background-color: rgba($color: $primary, $alpha: 0.12) !important;
+    //    color: $primary;
+    //  }
+    //}
+
+    &.be-select__option--is-focused {
+      .be-table-cell {
+        background-color: rgba($color: $primary, $alpha: 0.12) !important;
+        color: $primary !important;
+      }
+    }
+
+    &.be-select__option-is-active {
+      .be-table-cell {
+        background-color: $primary !important;
+        color: $white !important;
+      }
+    }
+  }
+}
+
+.ui-rc-table-select-dropdown {
+  &.be-popup-container {
+    .ui-rc-table {
+      .ui-rc-table-row{
+        &.ui-rc-table-row-active {
+          .ui-rc-table-cell {
+            background-color: rgba($color: $primary, $alpha: 0.12);
+            color: $primary;
+          }
+        }
+
+        &.ui-rc-table-row-selected {
+          .ui-rc-table-cell {
+            background-color: $primary !important;
+            color: $white !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+.ui-rc_cell-content {
+    width: 100%;
+}

@@ -1,0 +1,14 @@
+@import "libs/dashboard-layout/default.component";
+@import "variables/variables";
+@import '@styles/react/libs/input-number/input-number.scss';
+@import "libs/syncfution-grid/data-grid";
+@import "libs/synfution-datepicker/datepicker";
+@import "libs/syncfusion-tabs/tabs";
+@import "libs/syncfusion-form/index";
+@import 'src/@core/scss/react/libs/react-select/_react-select.scss';
+@import "theme/theme";
+@import "theme/_dark-layout";
+@import "skin/skin";
+@import "libs/be-table-template/_index.scss";
+@import 'react-table-edit/dist/styles/index.css';
+@import 'es-print-template/dist/styles/index.css';

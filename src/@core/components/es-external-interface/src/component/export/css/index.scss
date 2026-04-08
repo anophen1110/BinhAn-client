@@ -1,0 +1,51 @@
+@use "./select-table.scss" as *;
+@use "./sidebar.scss" as *;
+@use "./date-picker.scss" as *;
+@use "./tab-menu.scss" as *;
+@use "./import_export.scss" as *;
+
+.r-tooltip {
+  .tooltip-inner {
+    font-size: 11px !important;
+  }
+
+  &.tooltip-error {
+    ::before {
+      border-top-color: rgb(235, 78, 78) !important;
+    }
+
+    .tooltip-inner {
+      background-color: rgb(235, 78, 78) !important;
+    }
+  }
+}
+
+.btn-input-style {
+  font-weight: 500;
+  text-transform: uppercase;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  margin-left: 3px;
+  height: 28px !important;
+  padding: 2px 5px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgb(235, 70, 25, 10%);
+    color: #eb4619;
+  }
+
+  &.active-custom {
+    background-color: #eb4619 !important;
+    color: #ffffff !important;
+  }
+}
+
+.export_excel_table_config table tbody tr td:first-child {
+  text-align: center;
+}
+
+.export_excel_table_config table tbody tr th:not(:first-child) div:first-child,
+.export_excel_table_config table tbody tr td:not(:first-child) div:first-child {
+  padding-left: 7px;
+}

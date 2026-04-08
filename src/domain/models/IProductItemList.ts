@@ -1,0 +1,320 @@
+import { IFopPagingRequest } from "./IModel"
+
+export interface IProductItemList {
+  id?: string
+  asnid?: string
+  asncode?: string
+  itemReceiptId?: string
+  product?: string
+  productId?: string
+  productid?: string
+  productcode?: string
+  productname?: string
+  productimage?: string
+  sku?: string
+  gtin?: string
+  origin?: string
+  unittype?: string
+  unitcode?: string
+  unitname?: string
+  isDuplicate?: boolean
+  quantity?: any
+  quantityng?: number,
+  quantityok?: number
+  quantityreceipt?: number | null
+  quantityreturn?: number
+  taxrate?: number
+  tax?: number
+  note?: string
+  lotNumber?: string
+  isFQC?: string
+  packages?: number
+  weight?: number
+  length?: number
+  width?: number
+  height?: number
+  calculation?: string,
+  createdBy?: string
+  updatedBy?: string
+  createdDate?: Date
+  updatedDate?: Date
+  createdByName?: string
+  updatedByName?: string
+  addid?: string
+  fieldid?: string
+  mainid?: string
+  rowid?: string
+  productionOrderCode?: string,
+  productionId?: string,
+  productionCode?: string,
+  productionName?: string,
+  locationId?: any
+  locationCode?: any,
+  location?: string,
+  locationName?: any
+  warehouseAreaId?: string
+  warehouseAreaCode?: string
+  warehouseAreaName?: string
+  multipacking?: boolean
+  expiredate?: Date
+  productSpeciesKindId?: string
+  stockQuantity?: number,
+  productSpeciesKindName?: string
+  size?: string
+  rowId?: string
+  parentId?: string
+  productInventoryId?: string
+  isFirst?: number
+  unitName?: string
+  unitCode?: string
+  unitType?: string
+  productCode?: string
+  productName?: string
+  productImage?: string
+  productType?: string
+  productInformation?: any
+  poNumber?: string
+  subUnitCode?: string
+  subUnitName?: string
+  subQuantity?: any
+  totalAmount?: number
+  unitPrice?: number
+  unitRate: number
+  debitAccount?: string,
+  creditAccount?: string,
+  totalAmountQD?: number,
+  purchaseCost?: number,
+  warehouseInValue?: number,
+  serial?: string,
+  radius?: number,
+  poOrderCode?: string,
+  poContractCode?: string,
+  soOrderCode?: string,
+  soContractCode?: string,
+  constructionCode?: string,
+  quantityVolume?: number,
+  convertedQuantity: number,
+  mainUnitCode?: string,
+  mainUnitName?: string,
+  calQuantity?: string,
+  rateQuantity: number,
+  seftEnter?: boolean
+  specificationCode1?: string
+  specificationCode2?: string
+  specificationCode3?: string
+  specificationCode4?: string
+  specificationCode5?: string
+  specificationCode6?: string
+  specificationCode7?: string
+  specificationCode8?: string
+  specificationCode9?: string
+  specificationCode10?: string
+  quantityInventotyLocation?: number,
+  customerProductCode?: string,
+  customerProductName?: string,
+  importProductCode?: string,
+  importProductId?: string,
+  importProductName?: string,
+  departmentId?: string,
+  departmentCode?: string,
+  departmentName?: string,
+  employeePurchaseId?: string,
+  employeePurchaseCode?: string,
+  employeePurchaseName?: string,
+  workOrderId?: string,
+  optionSubUnit?: any[] //Danh sách unit
+  optionUnit?: any[] //Danh sách unit
+  optionUnitQD?: any[] //Danh sách unit
+  amount?: number
+  orderCode?: string
+  orderId?: string,
+  workOrderCode?: string
+  productItemName?: string
+  productItemId?: string,
+  productItemCode?: string,
+  colunmText20?: string,
+  columnDate?: Date
+  columnDate1?: Date
+  columnDate2?: Date
+  columnDate3?: Date
+  columnDate4?: Date
+  columnDate5?: Date
+  columnDate6?: Date
+  columnDate7?: Date
+  columnDate8?: Date
+  columnDate9?: Date
+  columnText?: string
+  columnText1?: string
+  columnText2?: string
+  columnText3?: string
+  columnText4?: string
+  columnText5?: string
+  columnText6?: string
+  columnText7?: string
+  columnText8?: string
+  columnText9?: string
+  columnText10?: string
+  columnText11?: string
+  columnText12?: string
+  columnText13?: string
+  columnText14?: string
+  columnText15?: string
+  columnText16?: string
+  columnText17?: string
+  columnText18?: string
+  columnText19?: string
+  columnText20?: string
+  columnNumber?: number
+  columnNumber1?: number
+  columnNumber2?: number
+  columnNumber3?: number
+  columnNumber4?: number
+  columnNumber5?: number
+  columnNumber6?: number
+  columnNumber7?: number
+  columnNumber8?: number
+  columnNumber9?: number
+  columnNumber10?: number
+  columnNumber11?: number
+  columnNumber12?: number
+  columnNumber13?: number
+  columnNumber14?: number
+  columnNumber15?: number
+  columnNumber16?: number
+  columnNumber17?: number
+  columnNumber18?: number
+  columnNumber19?: number
+  columnNumber20?: number
+  ticketType?: string
+  asnDetailId?: string
+  subQuantityOK?: number,
+  subQuantityNG?: number,
+  quantityReceipt?: number,
+  fulfillmentRequestDetailId?: string
+  itemFulfillmentDetailId?: string
+  itemReceiptDetailId?: string
+  stockQuantityLocation?: number,
+  debitAccountVal?: any
+  creditAccountVal?: any,
+  optionExpenseDebit?: any[],
+  optionExpenseCredit?: any[],
+  productNameVendor?: string,
+  productCodeVendor?: string,
+  isCheckConstructionDebt?: any, //Check Công trình
+  poContractNotifDebt?: any, //thông báo HĐ mua
+  poOrderNotifDebt?: any //thông báo đơn mua
+  soContractNotifDebt?: any //thông báo HD bán
+  soOrderNotifDebt?: any //thông báo đơn bán
+  quantityOk?: number
+  quantityNg?: number,
+  toWarehouseAreaId?: string,
+  toWarehouseAreaCode?: string,
+  toWarehouseAreaName?: string,
+  productCodeNCC?: string,
+  productNameNCC?: string,
+  exportProductName?: string,
+  exportProductId?: string,
+  exportProductCode?: string
+  checkbox?: boolean
+  volumePerQuantity?: number
+}
+
+export interface IQCMultiProductItemListRequest {
+  id: string
+  status?: number
+  inspectedBy?: string
+  inspectedByName?: string
+  approveBy?: string
+  approveByName?: string
+  createdBy?: string
+  createdByName?: string
+  listProductItem?: IQCProductItemListRequest[]
+  asnCode?: string
+  fulfillmentRequestCode?: string
+  itemReceiptCode?: string
+  qcCode?: string
+  requestEmployeeName?: string
+  requestDate?: Date
+  itemReceiptDate?: Date
+  objectName?: string
+  departmentName?: string
+}
+
+export interface IProductItemListPaging extends IFopPagingRequest {
+  WithAdjustment?: number
+  WithParent?: number
+  StartDate?: Date
+  EndDate?: Date
+  ProductIds?: string[]
+  Type?: string
+  Action?: string
+  WarehouseId?: string
+  Header?: string;
+}
+
+export interface IQCProductItemListRequest {
+  id: string
+  qcId?: string
+  qcCode?: string
+  quantity?: number
+  quantityQc?: number
+  subQuantity?: number
+  quantityNg?: number
+  quantityOk?: number
+  subQuantityNg?: number
+  subQuantityOk?: number
+  reasonNg?: string
+  noteQc?: string
+  unitRate?: number
+  dimensionalInspection?: string
+  listVisualInspection?: IVisualInspectionQC[]
+  listDimensionalInspection?: IDimensionalInspectionQC[]
+  listError?: IErrorQC[]
+  productInformation?: any
+  image?: string
+}
+export interface IVisualInspectionQC {
+  id?: string
+  productItemListId?: string
+  inspectionItem?: string
+  // inspectionDescription?: string
+  method?: string
+  frequency?: string
+  result?: string
+  conclusion?: string
+}
+
+export interface IDimensionalInspectionQC {
+  id?: string
+  parentId?: string
+  inspectionItem?: string
+  inspectionStandard?: string
+  numberOfSamples?: string
+  method?: string
+  frequency?: string
+  minValue?: string
+  maxValue?: string
+  productItemListId?: string
+  result?: string
+  conclusion?: string
+  actualValue1?: string
+  actualValue2?: string
+  actualValue3?: string
+  actualValue4?: string
+  actualValue5?: string
+  children?: any[]
+}
+
+export interface IErrorQC {
+  id?: string
+  productItemListId?: string
+  errorType?: string
+  cause?: string
+  resolve?: string
+  errorGroupId?: string
+  errorGroupName?: string
+  errorId?: string
+  errorName?: string
+  errorQuantity?: number
+  note?: string
+}
