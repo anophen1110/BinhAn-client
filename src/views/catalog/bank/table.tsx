@@ -15,6 +15,7 @@ import { ExternalInterface, IToolbarTemplate, ToolbarTemplate } from "@esvndev/e
 import { getOption } from "@src/utility/stores/getOption"
 import initAbility from "@src/configs/acl/initialAbility"
 
+
 const Table = () => {
   const stageId = userSubject.Bank
   const { t } = useTranslation()
